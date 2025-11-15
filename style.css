@@ -1,65 +1,102 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300&family=Ubuntu:wght@300&display=swap');
-html, body {
-  height: 100%;
+/* Reset-ish */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg,#f3f4f6,#e9eef2);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* Title */
+.title {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.6rem;
+  letter-spacing: 0.6px;
+  color: #222;
+}
+
+/* Calculator card */
+.calculator {
+  width: 360px;
+  max-width: 95vw;
+  background: white;
+  padding: 18px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(20,30,50,0.08);
+  display: grid;
+  gap: 12px;
+}
+
+/* Display */
+.input {
   width: 100%;
-  font-family: 'Roboto', sans-serif; 
-}
-
-.button{
-  width: 66px;
-  padding: 20px;
-  margin: 0 3px;
-  border: 2px solid black;
+  height: 64px;
   border-radius: 10px;
+  border: 2px solid #e3e7eb;
+  padding: 12px;
+  font-size: 1.6rem;
+  text-align: right;
+  color: #111;
+  background: #fbfbfd;
+  outline: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Row layout */
+.row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* Buttons */
+.button {
+  height: 64px;
+  border-radius: 12px;
+  border: 2px solid #2b2b2b;
+  background: linear-gradient(180deg,#ff9a4d,#ff7a3b);
+  font-weight: 700;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  background-color: rgb(244, 190, 124);
-  font-size: 20px;
-  font-weight: 800;
-}
-.in{
-   visibility: hidden;
-}
-.eq{
-    background-color: rgb(255, 125, 55);
+  user-select: none;
+  transition: transform .08s ease, box-shadow .08s ease;
+  padding: 8px;
+  line-height: 1;
 }
 
-.row{
-  margin: 8px 0;
-}
-.row input{
-  width: 291px;
-  font-size: 25px;
-    margin: 20px;
-    padding: 10px 0px 5px 5px;
-    border: 2px solid black;
-    border-radius: 50px;
+/* Special styles */
+.button.op { background: linear-gradient(180deg,#ffd19a,#ffb347); }
+.button.eq { background: linear-gradient(180deg,#ffeecf,#ffd48a); }
+.button.in { background: linear-gradient(180deg,#ffd7b3,#ffc188); }
+.button.del { background: linear-gradient(180deg,#ff8a80,#ff6f61); color: #111; border-color: #361b10; }
+
+/* zero button spans two columns for better layout */
+.button.zero { grid-column: span 2; }
+
+/* Press effect */
+.button:active { transform: translateY(2px) scale(.995); box-shadow: none; }
+
+/* Make sure text fits even if longer — DEL will fit */
+.button, .button * {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
 }
 
-
-.text-center{
-    text-align: center;
-       
-  }
-  
-  .container{
-    background-color: rgb(237, 102, 102);
-    margin: 0 auto;
-    width: 25%;
-    padding: 10px;
-    border-radius: 50px;
-  }
-  
-  .mx-auto{
-    margin: auto;
-  }
-  
-  .flex{
-    display:flex;
-  } 
-  .flex-col{
-    flex-direction: column;
-  }
-  
-  .items-center{
-    align-items: center;
-  }
+/* Responsive tweaks */
+@media (max-width: 380px) {
+  .input { font-size: 1.25rem; height: 56px; }
+  .button { height: 54px; font-size: 0.95rem; }
+  .calculator { padding: 12px; gap: 8px; }
+}
